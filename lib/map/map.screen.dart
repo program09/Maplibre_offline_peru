@@ -28,7 +28,7 @@ class _MapScreenState extends State<MapScreen> {
         children: [
           MapLibreMap(
             // ignore: avoid_redundant_argument_values --- EXAMPLE ---
-            styleString: 'https://demotiles.maplibre.org/style.json',
+            // styleString: 'https://demotiles.maplibre.org/style.json',
             onMapCreated: (c) => functions.mapController = c,
             initialCameraPosition: const CameraPosition(
               target: LatLng(0, 0),
