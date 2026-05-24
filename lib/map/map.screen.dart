@@ -87,6 +87,12 @@ class _MapScreenState extends State<MapScreen> {
     super.dispose();
   }
 
+  bool themes = false;
+  bool switchDark() {
+    themes = !themes;
+    return themes;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -94,8 +100,13 @@ class _MapScreenState extends State<MapScreen> {
         title: const Text('Mapas'),
         actions: [
           ElevatedButton(
-            onPressed: () => _functions?.goTo(-12.0464, -77.0428),
-            child: const Text('Ir a Lima'),
+            onPressed: () async {
+              await _functions?.showMbtiles(
+                mbtilesPath: await pathmbt(),
+                darkMode: switchDark(),
+              );
+            },
+            child: const Text('Dark'),
           ),
         ],
       ),
@@ -128,6 +139,9 @@ class _MapScreenState extends State<MapScreen> {
               debugPrint('CAMERA IDLE $zoom');
               if (mounted) setState(() => _currentZoom = zoom);
             },
+            myLocationEnabled: true,
+            compassEnabled: true,
+            myLocationTrackingMode: MyLocationTrackingMode.tracking,
             zoomGesturesEnabled: true,
             scrollGesturesEnabled: true,
             rotateGesturesEnabled: true,
