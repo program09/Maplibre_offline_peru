@@ -1,0 +1,35 @@
+{
+    "version": 8,
+    "sources": {
+        "google_satellite": {
+            "type": "raster",
+            "tiles": [
+                "https://mt0.google.com/vt/lyrs=s,h&hl=en&x={x}&y={y}&z={z}",
+                "https://mt1.google.com/vt/lyrs=s,h&hl=en&x={x}&y={y}&z={z}",
+                "https://mt2.google.com/vt/lyrs=s,h&hl=en&x={x}&y={y}&z={z}",
+                "https://mt3.google.com/vt/lyrs=s,h&hl=en&x={x}&y={y}&z={z}"
+            ],
+            "tileSize": 256,
+            "attribution": "\u00a9 Google Maps",
+            "maxzoom": 20
+        }
+    },
+    "layers": [
+        {
+            "id": "background",
+            "type": "background",
+            "paint": {
+                "background-color": "#000000"
+            }
+        },
+        {
+            "id": "google_satellite_layer",
+            "type": "raster",
+            "source": "google_satellite",
+            "paint": {
+                "raster-opacity": 1.0,
+                "raster-fade-duration": 300
+            }
+        }
+    ]
+}

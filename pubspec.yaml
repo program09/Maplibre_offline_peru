@@ -23,4 +23,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/map_styles.json
+    - assets/map_styles_dart.json
+    - assets/map_styles_google.json
     
