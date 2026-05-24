@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sqflite/sqflite.dart';
 
 class MapFunctions {
   MapFunctions();
@@ -21,55 +23,259 @@ class MapFunctions {
   }
 
   void showMbtiles() async {
-    // Request storage permission if not granted
-    await Permission.manageExternalStorage.request();
-    final extDir = await getExternalStorageDirectory();
-    if (extDir == null) return;
+    // 1. Request permissions (useful for external storage)
+    try {
+      await Permission.storage.request();
+      await Permission.manageExternalStorage.request();
+    } catch (e) {
+      log('Error requesting permissions: $e');
+    }
 
-    // Build path to the MBTiles file (stored at /mbtiles/output.mbtiles)
-    final path = extDir.path;
-    final index = path.indexOf('/Android/data/');
-    final base = (index != -1) ? Directory(path.substring(0, index)) : extDir;
-    final mbtilesFile = File('${base.path}/mbtiles/output.mbtiles');
-    if (!await mbtilesFile.exists()) {
-      log('MBTiles file not found at ${mbtilesFile.path}');
+    final List<String> pathsToCheck = [];
+
+    // User's original path (External storage root, e.g., /storage/emulated/0/mbtiles/output.mbtiles on Android)
+    try {
+      final extDir = await getExternalStorageDirectory();
+      if (extDir != null) {
+        final path = extDir.path;
+        final index = path.indexOf('/Android/data/');
+        final base = (index != -1)
+            ? Directory(path.substring(0, index))
+            : extDir;
+        pathsToCheck.add('${base.path}/mbtiles/output.mbtiles');
+      }
+    } catch (_) {}
+
+    // Safe App Documents paths (no permissions required)
+    String appDocPath = '';
+    try {
+      final appDocDir = await getApplicationDocumentsDirectory();
+      appDocPath = appDocDir.path;
+      pathsToCheck.add('$appDocPath/output.mbtiles');
+      pathsToCheck.add('$appDocPath/mbtiles/output.mbtiles');
+    } catch (_) {}
+
+    // Temp path
+    try {
+      final tempDir = await getTemporaryDirectory();
+      pathsToCheck.add('${tempDir.path}/output.mbtiles');
+    } catch (_) {}
+
+    File? mbtilesFile;
+    for (final p in pathsToCheck) {
+      final file = File(p);
+      log('Checking if MBTiles exists at: $p');
+      if (await file.exists()) {
+        mbtilesFile = file;
+        log('Found MBTiles file at: $p');
+        break;
+      }
+    }
+
+    if (mbtilesFile == null) {
+      log('MBTiles file not found in any of the checked locations.');
+      if (appDocPath.isNotEmpty) {
+        log(
+          'TIP: You can copy your output.mbtiles file to the app documents directory: $appDocPath/output.mbtiles',
+        );
+      }
       return;
     }
 
-    // Create a simple MapLibre style that loads the vector MBTiles as a source
-    final styleJson =
-        '''
-    {
+    // 2. Read MBTiles metadata using sqflite
+    final Map<String, String> metadata = {};
+    List<String> layerNames = [];
+
+    Database? db;
+    try {
+      db = await openDatabase(mbtilesFile.path, readOnly: true);
+      final List<Map<String, dynamic>> maps = await db.query(
+        'metadata',
+        columns: ['name', 'value'],
+      );
+      for (final row in maps) {
+        final name = row['name'];
+        final value = row['value'];
+        if (name is String && value is String) {
+          metadata[name] = value;
+        }
+      }
+
+      // Extract vector layers from 'json' key if it exists
+      final jsonStr = metadata['json'];
+      if (jsonStr != null) {
+        final decoded = jsonDecode(jsonStr);
+        if (decoded is Map && decoded['vector_layers'] is List) {
+          for (final layer in decoded['vector_layers']) {
+            if (layer is Map && layer['id'] != null) {
+              layerNames.add(layer['id'] as String);
+            }
+          }
+        }
+      }
+      log('Read metadata from MBTiles successfully. Layers: $layerNames');
+    } catch (e) {
+      log('Error reading MBTiles database: $e');
+    } finally {
+      await db?.close();
+    }
+
+    // If no layers were found, use default 'layer0' as fallback
+    if (layerNames.isEmpty) {
+      layerNames = ['layer0'];
+      log('No layers found in metadata, using fallback layer: layer0');
+    }
+
+    // 3. Construct Style JSON dynamically
+    // Generate fill, line, and circle sub-layers for each vector layer
+    // to ensure whatever geometry type is in the layer (Polygon, LineString, Point) gets rendered.
+    final List<Map<String, dynamic>> styleLayers = [];
+
+    // Background layer
+    styleLayers.add({
+      "id": "background",
+      "type": "background",
+      "paint": {"background-color": "#f8f4f0"},
+    });
+
+    for (final layerName in layerNames) {
+      // 1. Fill Layer (Polygons)
+      styleLayers.add({
+        "id": "${layerName}_fill",
+        "type": "fill",
+        "source": "offline",
+        "source-layer": layerName,
+        "filter": [
+          "==",
+          ["geometry-type"],
+          "Polygon",
+        ],
+        "paint": {
+          "fill-color": "#51bbd6",
+          "fill-opacity": 0.4,
+          "fill-outline-color": "#3388ff",
+        },
+      });
+
+      // 2. Line Layer (Lines/Roads)
+      styleLayers.add({
+        "id": "${layerName}_line",
+        "type": "line",
+        "source": "offline",
+        "source-layer": layerName,
+        "filter": [
+          "==",
+          ["geometry-type"],
+          "LineString",
+        ],
+        "paint": {"line-color": "#f28cb1", "line-width": 2.0},
+      });
+
+      // 3. Circle Layer (Points)
+      styleLayers.add({
+        "id": "${layerName}_circle",
+        "type": "circle",
+        "source": "offline",
+        "source-layer": layerName,
+        "filter": [
+          "==",
+          ["geometry-type"],
+          "Point",
+        ],
+        "paint": {
+          "circle-radius": 5,
+          "circle-color": "#fbb03b",
+          "circle-stroke-width": 1,
+          "circle-stroke-color": "#ffffff",
+        },
+      });
+    }
+
+    final Map<String, dynamic> styleJsonMap = {
       "version": 8,
       "sources": {
-        "offline": {
-          "type": "vector",
-          "url": "mbtiles://${mbtilesFile.path}"
-        }
+        "offline": {"type": "vector", "url": "mbtiles://${mbtilesFile.path}"},
       },
-      "layers": [
-        {
-          "id": "offline-fill",
-          "type": "fill",
-          "source": "offline",
-          "source-layer": "layer0",
-          "paint": { "fill-color": "#00FF00", "fill-opacity": 0.6 }
-        }
-      ]
-    }
-    ''';
-    // Write the style JSON to a temporary file and apply it
+      "layers": styleLayers,
+    };
+
+    final styleJson = jsonEncode(styleJsonMap);
+
+    // 4. Write the style JSON to a temporary file
     final tempDir = await getTemporaryDirectory();
     final styleFile = File('${tempDir.path}/offline_style.json');
     await styleFile.writeAsString(styleJson);
-    // Verify that the file was written correctly
-    if (await styleFile.exists()) {
-      log('Style file created at ${styleFile.path}');
-    } else {
-      log('Failed to create style file at ${styleFile.path}');
+    log('Style file created at ${styleFile.path}');
+
+    // 5. Apply style and move camera to map center
+    if (mapController != null) {
+      await mapController!.setStyle(styleFile.path);
+      log('Applied dynamic MBTiles style');
+
+      // Try to center camera based on center or bounds from metadata
+      bool cameraMoved = false;
+
+      final centerStr = metadata['center'];
+      if (centerStr != null) {
+        final parts = centerStr.split(',');
+        if (parts.length >= 2) {
+          final lng = double.tryParse(parts[0]);
+          final lat = double.tryParse(parts[1]);
+          double zoom = 12.0;
+          if (parts.length >= 3) {
+            zoom = double.tryParse(parts[2]) ?? 12.0;
+          }
+          if (lat != null && lng != null) {
+            log(
+              'Centering camera on MBTiles center: Lat $lat, Lng $lng, Zoom $zoom',
+            );
+            mapController!.animateCamera(
+              CameraUpdate.newCameraPosition(
+                CameraPosition(target: LatLng(lat, lng), zoom: zoom),
+              ),
+            );
+            cameraMoved = true;
+          }
+        }
+      }
+
+      if (!cameraMoved) {
+        final boundsStr = metadata['bounds'];
+        if (boundsStr != null) {
+          final parts = boundsStr.split(',');
+          if (parts.length == 4) {
+            final minLng = double.tryParse(parts[0]);
+            final minLat = double.tryParse(parts[1]);
+            final maxLng = double.tryParse(parts[2]);
+            final maxLat = double.tryParse(parts[3]);
+            if (minLng != null &&
+                minLat != null &&
+                maxLng != null &&
+                maxLat != null) {
+              final centerLat = (minLat + maxLat) / 2;
+              final centerLng = (minLng + maxLng) / 2;
+              log(
+                'Centering camera on MBTiles bounds center: Lat $centerLat, Lng $centerLng',
+              );
+              mapController!.animateCamera(
+                CameraUpdate.newCameraPosition(
+                  CameraPosition(
+                    target: LatLng(centerLat, centerLng),
+                    zoom: 10,
+                  ),
+                ),
+              );
+              cameraMoved = true;
+            }
+          }
+        }
+      }
+
+      if (!cameraMoved) {
+        log(
+          'No center or bounds found in metadata. Camera remains at current position.',
+        );
+      }
     }
-    // Apply the style from the temporary file
-    await mapController?.setStyle(Uri.file(styleFile.path).toString());
-    log('Applied MBTiles style from ${mbtilesFile.path}');
   }
 }
