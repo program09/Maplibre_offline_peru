@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -126,79 +127,181 @@ class MapFunctions {
       log('No layers found in metadata, using fallback layer: layer0');
     }
 
-    // 3. Construct Style JSON dynamically
-    // Generate fill, line, and circle sub-layers for each vector layer
-    // to ensure whatever geometry type is in the layer (Polygon, LineString, Point) gets rendered.
-    final List<Map<String, dynamic>> styleLayers = [];
-
-    // Background layer
-    styleLayers.add({
-      "id": "background",
-      "type": "background",
-      "paint": {"background-color": "#f8f4f0"},
-    });
-
-    for (final layerName in layerNames) {
-      // 1. Fill Layer (Polygons)
-      styleLayers.add({
-        "id": "${layerName}_fill",
-        "type": "fill",
-        "source": "offline",
-        "source-layer": layerName,
-        "filter": [
-          "==",
-          ["geometry-type"],
-          "Polygon",
-        ],
-        "paint": {
-          "fill-color": "#51bbd6",
-          "fill-opacity": 0.4,
-          "fill-outline-color": "#3388ff",
+    // 3. Load Style JSON from assets and construct dynamically
+    Map<String, dynamic> styleJsonMap = {};
+    try {
+      final styleStr = await rootBundle.loadString('assets/map_styles.json');
+      final updatedStyleStr = styleStr.replaceAll('{mbtiles_path}', mbtilesFile.path);
+      styleJsonMap = jsonDecode(updatedStyleStr) as Map<String, dynamic>;
+    } catch (e) {
+      log('Error loading assets/map_styles.json: $e. Falling back to default styling.');
+      // If loading the asset fails, construct a simple default style map
+      styleJsonMap = {
+        "version": 8,
+        "sources": {
+          "offline": {"type": "vector", "url": "mbtiles://${mbtilesFile.path}"},
         },
-      });
-
-      // 2. Line Layer (Lines/Roads)
-      styleLayers.add({
-        "id": "${layerName}_line",
-        "type": "line",
-        "source": "offline",
-        "source-layer": layerName,
-        "filter": [
-          "==",
-          ["geometry-type"],
-          "LineString",
-        ],
-        "paint": {"line-color": "#f28cb1", "line-width": 2.0},
-      });
-
-      // 3. Circle Layer (Points)
-      styleLayers.add({
-        "id": "${layerName}_circle",
-        "type": "circle",
-        "source": "offline",
-        "source-layer": layerName,
-        "filter": [
-          "==",
-          ["geometry-type"],
-          "Point",
-        ],
-        "paint": {
-          "circle-radius": 5,
-          "circle-color": "#fbb03b",
-          "circle-stroke-width": 1,
-          "circle-stroke-color": "#ffffff",
-        },
-      });
+        "layers": [
+          {
+            "id": "background",
+            "type": "background",
+            "paint": {"background-color": "#f4f3f0"}
+          }
+        ]
+      };
     }
 
-    final Map<String, dynamic> styleJsonMap = {
-      "version": 8,
-      "sources": {
-        "offline": {"type": "vector", "url": "mbtiles://${mbtilesFile.path}"},
-      },
-      "layers": styleLayers,
-    };
+    final List<dynamic> styleLayers = styleJsonMap['layers'] as List<dynamic>? ?? [];
 
+    // Check which layers from the MBTiles are styled in the assets/map_styles.json
+    final Set<String> styledSourceLayers = {};
+    for (final layer in styleLayers) {
+      if (layer is Map && layer['source-layer'] != null) {
+        styledSourceLayers.add(layer['source-layer'] as String);
+      }
+    }
+
+    // For any layer names found in MBTiles that are NOT styled, append smart fallbacks
+    for (final layerName in layerNames) {
+      if (!styledSourceLayers.contains(layerName)) {
+        log('Layer "$layerName" not found in stylesheet. Generating fallback styles.');
+        final lowerName = layerName.toLowerCase();
+
+        if (lowerName.contains('water')) {
+          // Fallback Water Fill
+          styleLayers.add({
+            "id": "${layerName}_fill",
+            "type": "fill",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "Polygon"],
+            "paint": {
+              "fill-color": "#c9e8fc",
+              "fill-opacity": 1.0,
+            }
+          });
+          // Fallback Waterway Line
+          styleLayers.add({
+            "id": "${layerName}_line",
+            "type": "line",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "LineString"],
+            "paint": {
+              "line-color": "#c9e8fc",
+              "line-width": 2.0,
+            }
+          });
+        } else if (lowerName.contains('road') ||
+            lowerName.contains('street') ||
+            lowerName.contains('highway') ||
+            lowerName.contains('transport') ||
+            lowerName.contains('way') ||
+            lowerName.contains('route')) {
+          // Fallback Road Line
+          styleLayers.add({
+            "id": "${layerName}_line",
+            "type": "line",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "LineString"],
+            "layout": {
+              "line-cap": "round",
+              "line-join": "round",
+            },
+            "paint": {
+              "line-color": "#ffffff",
+              "line-width": 1.5,
+            }
+          });
+        } else if (lowerName.contains('building')) {
+          // Fallback Building Fill
+          styleLayers.add({
+            "id": "${layerName}_fill",
+            "type": "fill",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "Polygon"],
+            "paint": {
+              "fill-color": "#e0deda",
+              "fill-opacity": 0.8,
+              "fill-outline-color": "#d6d4cf",
+            }
+          });
+        } else if (lowerName.contains('park') ||
+            lowerName.contains('forest') ||
+            lowerName.contains('green') ||
+            lowerName.contains('garden') ||
+            lowerName.contains('leisure') ||
+            lowerName.contains('nature')) {
+          // Fallback Park/Green Fill
+          styleLayers.add({
+            "id": "${layerName}_fill",
+            "type": "fill",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "Polygon"],
+            "paint": {
+              "fill-color": "#d0f0d0",
+              "fill-opacity": 0.95,
+            }
+          });
+        } else if (lowerName.contains('bound') || lowerName.contains('border')) {
+          // Fallback Boundary Line
+          styleLayers.add({
+            "id": "${layerName}_line",
+            "type": "line",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "LineString"],
+            "paint": {
+              "line-color": "#cbd5e1",
+              "line-width": 1.0,
+              "line-dasharray": [2, 2],
+            }
+          });
+        } else {
+          // General Neutral Fallback (Polygon)
+          styleLayers.add({
+            "id": "${layerName}_fill",
+            "type": "fill",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "Polygon"],
+            "paint": {
+              "fill-color": "#eae8e4",
+              "fill-opacity": 0.3,
+            }
+          });
+          // General Neutral Fallback (LineString)
+          styleLayers.add({
+            "id": "${layerName}_line",
+            "type": "line",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "LineString"],
+            "paint": {
+              "line-color": "#cbd5e1",
+              "line-width": 1.0,
+            }
+          });
+          // General Neutral Fallback (Point)
+          styleLayers.add({
+            "id": "${layerName}_circle",
+            "type": "circle",
+            "source": "offline",
+            "source-layer": layerName,
+            "filter": ["==", ["geometry-type"], "Point"],
+            "paint": {
+              "circle-radius": 3,
+              "circle-color": "#cbd5e1",
+            }
+          });
+        }
+      }
+    }
+
+    styleJsonMap['layers'] = styleLayers;
     final styleJson = jsonEncode(styleJsonMap);
 
     // 4. Write the style JSON to a temporary file

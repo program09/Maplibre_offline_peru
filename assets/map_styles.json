@@ -1,0 +1,307 @@
+{
+  "version": 8,
+  "name": "Google Maps Professional Style",
+  "sources": {
+    "offline": {
+      "type": "vector",
+      "url": "mbtiles://{mbtiles_path}"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#f4f3f0"
+      }
+    },
+    {
+      "id": "landuse_park",
+      "type": "fill",
+      "source": "offline",
+      "source-layer": "landuse",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["park", "forest", "grass", "meadow", "wood", "nature_reserve"],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#d0f0d0",
+        "fill-opacity": 0.95
+      }
+    },
+    {
+      "id": "landuse_residential",
+      "type": "fill",
+      "source": "offline",
+      "source-layer": "landuse",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["residential", "suburb"],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#eae8e4",
+        "fill-opacity": 0.5
+      }
+    },
+    {
+      "id": "landuse_education",
+      "type": "fill",
+      "source": "offline",
+      "source-layer": "landuse",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["school", "university", "college", "hospital"],
+        true,
+        false
+      ],
+      "paint": {
+        "fill-color": "#f0eae6",
+        "fill-opacity": 0.8
+      }
+    },
+    {
+      "id": "leisure_park",
+      "type": "fill",
+      "source": "offline",
+      "source-layer": "leisure",
+      "paint": {
+        "fill-color": "#d0f0d0",
+        "fill-opacity": 0.95
+      }
+    },
+    {
+      "id": "water_fill",
+      "type": "fill",
+      "source": "offline",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#c9e8fc",
+        "fill-opacity": 1.0
+      }
+    },
+    {
+      "id": "waterway_line",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "waterway",
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#c9e8fc",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          8, 0.5,
+          12, 1.5,
+          16, 4.0
+        ]
+      }
+    },
+    {
+      "id": "building_fill",
+      "type": "fill",
+      "source": "offline",
+      "source-layer": "building",
+      "paint": {
+        "fill-color": "#e0deda",
+        "fill-opacity": 0.8,
+        "fill-outline-color": "#d6d4cf"
+      }
+    },
+    {
+      "id": "road_casing_motorway",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "transportation",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["motorway", "trunk"],
+        true,
+        false
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e9a138",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          8, 1.5,
+          12, 3.5,
+          16, 9.0
+        ]
+      }
+    },
+    {
+      "id": "road_fill_motorway",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "transportation",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["motorway", "trunk"],
+        true,
+        false
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#ffe8a6",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          8, 0.7,
+          12, 2.2,
+          16, 7.0
+        ]
+      }
+    },
+    {
+      "id": "road_casing_major",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "transportation",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["primary", "secondary", "tertiary"],
+        true,
+        false
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#e4e3df",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          8, 1.2,
+          12, 3.0,
+          16, 8.0
+        ]
+      }
+    },
+    {
+      "id": "road_fill_major",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "transportation",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["primary", "secondary", "tertiary"],
+        true,
+        false
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          8, 0.5,
+          12, 1.8,
+          16, 6.0
+        ]
+      }
+    },
+    {
+      "id": "road_minor",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "transportation",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["minor", "service", "residential", "unclassified"],
+        true,
+        false
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          12, 0.5,
+          14, 1.5,
+          16, 4.0
+        ]
+      }
+    },
+    {
+      "id": "road_path",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "transportation",
+      "filter": [
+        "match",
+        ["get", "class"],
+        ["path", "footway", "cycleway", "pedestrian"],
+        true,
+        false
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#cbd5e1",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          14, 0.5,
+          16, 1.5
+        ],
+        "line-dasharray": [2, 1]
+      }
+    },
+    {
+      "id": "boundary_admin",
+      "type": "line",
+      "source": "offline",
+      "source-layer": "boundary",
+      "paint": {
+        "line-color": "#cbd5e1",
+        "line-width": [
+          "interpolate",
+          ["exponential", 1.5],
+          ["zoom"],
+          4, 0.5,
+          12, 2.0
+        ],
+        "line-dasharray": [3, 2]
+      }
+    }
+  ]
+}
