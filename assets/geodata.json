@@ -1,0 +1,1505 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "id": "pt_0",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 0",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_1",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 1",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_2",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 2",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_3",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 3",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_4",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 4",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_5",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 5",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_6",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 6",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_7",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 7",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_8",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 8",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_9",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0464
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 9",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_10",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 10",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_11",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 11",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_12",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 12",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_13",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 13",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_14",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 14",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_15",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 15",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_16",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 16",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_17",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 17",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_18",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 18",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_19",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0444
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 19",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_20",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 20",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_21",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 21",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_22",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 22",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_23",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 23",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_24",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 24",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_25",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 25",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_26",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 26",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_27",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 27",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_28",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 28",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_29",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0424
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 29",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_30",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 30",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_31",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 31",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_32",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 32",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_33",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 33",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_34",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 34",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_35",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 35",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_36",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 36",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_37",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 37",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_38",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 38",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_39",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0404
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 39",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_40",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 40",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_41",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 41",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_42",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 42",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_43",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 43",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_44",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 44",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_45",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 45",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_46",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 46",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_47",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 47",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_48",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 48",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_49",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0384
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 49",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_50",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 50",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_51",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 51",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_52",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 52",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_53",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 53",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_54",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 54",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_55",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 55",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_56",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 56",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_57",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 57",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_58",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 58",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_59",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0364
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 59",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_60",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 60",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_61",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 61",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_62",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 62",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_63",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 63",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_64",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 64",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_65",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 65",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_66",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 66",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_67",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 67",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_68",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 68",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_69",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0344
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 69",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_70",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 70",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_71",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 71",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_72",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 72",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_73",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 73",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_74",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 74",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_75",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 75",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_76",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 76",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_77",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 77",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_78",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 78",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_79",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0324
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 79",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_80",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 80",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_81",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 81",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_82",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 82",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_83",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 83",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_84",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 84",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_85",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 85",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_86",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 86",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_87",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 87",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_88",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 88",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_89",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0304
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 89",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_90",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0428,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 90",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_91",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0408,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 91",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_92",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0388,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 92",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_93",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0368,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 93",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_94",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0348,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 94",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_95",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0328,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 95",
+                "estado": "inactivo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_96",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0308,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 96",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_97",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0288,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 97",
+                "estado": "mantenimiento"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_98",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0268,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 98",
+                "estado": "activo"
+            }
+        },
+        {
+            "type": "Feature",
+            "id": "pt_99",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -77.0248,
+                    -12.0284
+                ]
+            },
+            "properties": {
+                "nombre": "Punto 99",
+                "estado": "inactivo"
+            }
+        }
+    ]
+}

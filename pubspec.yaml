@@ -25,4 +25,6 @@ flutter:
     - assets/map_styles.json
     - assets/map_styles_dart.json
     - assets/map_styles_google.json
+    - assets/location.png
+    - assets/geodata.json
     

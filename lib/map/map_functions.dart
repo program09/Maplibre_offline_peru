@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'dart:math' as Math;
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:maplibre_gl/maplibre_gl.dart';
@@ -414,5 +415,196 @@ class MapStyles {
     }
 
     await moveToBounds();
+  }
+
+  Future<void> addPin() async {
+    await mapController?.addSymbol(
+      SymbolOptions(
+        geometry: LatLng(-12.0464, -77.0428),
+        iconImage: 'assets/location.png',
+        iconSize: 0.1,
+      ),
+    );
+
+    await mapController?.clearCircles();
+
+    for (var i = 0; i < 10000; i++) {
+      final random = Math.Random();
+      final lat = -12.2500 + random.nextDouble() * 0.4;
+      final lng = -77.2000 + random.nextDouble() * 0.3;
+      await mapController?.addCircle(
+        CircleOptions(
+          geometry: LatLng(lat, lng),
+          circleRadius: 10,
+          circleColor: '#F87171',
+          draggable: false,
+        ),
+      );
+    }
+
+    await mapController?.addLine(
+      LineOptions(
+        geometry: [
+          LatLng(-12.0464, -77.0428),
+          LatLng(-12.0400, -77.0423),
+          LatLng(-12.0454, -77.0418),
+          LatLng(-12.0400, -77.0413),
+          LatLng(-12.0464, -77.0428),
+        ],
+        lineColor: '#F87171',
+        lineWidth: 2,
+        draggable: true,
+      ),
+    );
+
+    // Ejemplo con el método addFill (anotación directa)
+    await mapController?.addFill(
+      FillOptions(
+        geometry: [
+          [
+            LatLng(-12.0453, -77.0300),
+            LatLng(-12.0600, -77.0150),
+            LatLng(-12.0700, -77.0400),
+            LatLng(-12.0550, -77.0550),
+            LatLng(-12.0453, -77.0300),
+          ],
+        ],
+        fillColor: '#FF0000',
+        fillOpacity: 0.4,
+      ),
+    );
+  }
+
+  /// Carga features desde geodata.json y crea capas de los 4 tipos:
+  /// - circle  → puntos (Geometry: Point)
+  /// - symbol  → etiquetas sobre los puntos
+  /// - line    → líneas de ejemplo
+  /// - fill    → polígono de ejemplo
+  ///
+  /// El tap se maneja con onFeatureTapped en MapScreen.
+  Future<void> cargarPuntosDesdeJson() async {
+    if (mapController == null) return;
+
+    try {
+      // 1. Leer GeoJSON desde assets
+      final String jsonString = await rootBundle.loadString(
+        'assets/geodata.json',
+      );
+      final Map<String, dynamic> geojsonData = jsonDecode(jsonString);
+
+      // ── FUENTE DE PUNTOS ────────────────────────────────────────────────────
+      // addGeoJsonSource es el método correcto para que onFeatureTapped funcione
+      await mapController!.addGeoJsonSource('source-puntos', geojsonData);
+
+      // ── CAPA CIRCLE (puntos) ────────────────────────────────────────────────
+      // enableInteraction: true  →  los taps se reportan en onFeatureTapped
+      await mapController!.addCircleLayer(
+        'source-puntos',
+        'layer-circle',
+        const CircleLayerProperties(
+          circleColor: '#EF4444',
+          circleRadius: 10.0,
+          circleOpacity: 0.9,
+          circleStrokeWidth: 2.0,
+          circleStrokeColor: '#FFFFFF',
+        ),
+        enableInteraction: true,
+      );
+
+      // ── CAPA SYMBOL (etiquetas encima del círculo) ──────────────────────────
+      // ── CAPA SYMBOL (etiquetas encima del círculo) ──────────────────────────
+      await mapController!.addSymbolLayer(
+        'source-puntos',
+        'layer-symbol',
+        const SymbolLayerProperties(
+          textField: '{nombre}', 
+          // 👇 AÑADE ESTA LÍNEA EXACTAMENTE ASÍ
+          textFont: ['Open Sans Regular', 'Arial Unicode MS Regular'], 
+          textSize: 12.0,
+          textAnchor: 'bottom',
+          textOffset: [0.0, -1.5],
+          textColor: '#1E293B',
+          textHaloColor: '#FFFFFF',
+          textHaloWidth: 2.0,
+          textAllowOverlap: true,
+          textIgnorePlacement: true,
+        ),
+        enableInteraction: true,
+      );
+
+      // ── FUENTE DE LÍNEA de ejemplo ──────────────────────────────────────────
+      final lineGeoJson = {
+        'type': 'FeatureCollection',
+        'features': [
+          {
+            'type': 'Feature',
+            'id': 'linea-01',
+            'geometry': {
+              'type': 'LineString',
+              'coordinates': [
+                [-77.0428, -12.0464],
+                [-77.0350, -12.0420],
+                [-77.0248, -12.0384],
+              ],
+            },
+            'properties': {'nombre': 'Ruta A', 'estado': 'activa'},
+          },
+        ],
+      };
+      await mapController!.addGeoJsonSource('source-linea', lineGeoJson);
+
+      // ── CAPA LINE ───────────────────────────────────────────────────────────
+      await mapController!.addLineLayer(
+        'source-linea',
+        'layer-line',
+        const LineLayerProperties(
+          lineColor: '#3B82F6',
+          lineWidth: 3.0,
+          lineOpacity: 0.85,
+        ),
+        enableInteraction: true,
+      );
+
+      // ── FUENTE DE POLÍGONO de ejemplo ───────────────────────────────────────
+      final fillGeoJson = {
+        'type': 'FeatureCollection',
+        'features': [
+          {
+            'type': 'Feature',
+            'id': 'zona-01',
+            'geometry': {
+              'type': 'Polygon',
+              'coordinates': [
+                [
+                  [-77.0500, -12.0550],
+                  [-77.0300, -12.0550],
+                  [-77.0300, -12.0400],
+                  [-77.0500, -12.0400],
+                  [-77.0500, -12.0550],
+                ],
+              ],
+            },
+            'properties': {'nombre': 'Zona Centro', 'estado': 'activa'},
+          },
+        ],
+      };
+      await mapController!.addGeoJsonSource('source-fill', fillGeoJson);
+
+      // ── CAPA FILL (polígono) ────────────────────────────────────────────────
+      await mapController!.addFillLayer(
+        'source-fill',
+        'layer-fill',
+        const FillLayerProperties(
+          fillColor: '#8B5CF6',
+          fillOpacity: 0.25,
+          fillOutlineColor: '#7C3AED',
+        ),
+        enableInteraction: true,
+      );
+
+      log('✅ Capas cargadas: circle, symbol, line, fill');
+    } catch (e) {
+      log('❌ Error al cargar capas: \$e');
+    }
   }
 }
