@@ -835,11 +835,11 @@
                         "zoom"
                     ],
                     4,
-                    12,
+                    13,
                     8,
-                    16,
+                    10,
                     12,
-                    22
+                    12
                 ],
                 "text-transform": "uppercase",
                 "text-anchor": "center"
@@ -847,7 +847,7 @@
             "paint": {
                 "text-color": "#2c2c2c",
                 "text-halo-color": "#ffffff",
-                "text-halo-width": 2,
+                "text-halo-width": 1,
                 "text-halo-blur": 1
             }
         },
@@ -894,15 +894,15 @@
                     14,
                     12,
                     18,
-                    16
+                    10
                 ],
                 "text-anchor": "center",
                 "text-max-angle": 30,
                 "text-padding": 2
             },
             "paint": {
-                "text-color": "#333333",
-                "text-halo-color": "#ffffff",
+                "text-halo-color": "#333333",
+                "text-color": "#ffffff",
                 "text-halo-width": 2,
                 "text-halo-blur": 0.5
             }

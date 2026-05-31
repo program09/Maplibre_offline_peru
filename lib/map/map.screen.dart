@@ -98,6 +98,8 @@ class _MapScreenState extends State<MapScreen> {
     return themes;
   }
 
+  bool _isSettingStyle = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -114,6 +116,7 @@ class _MapScreenState extends State<MapScreen> {
           ElevatedButton(
             onPressed: () async {
               await _functions?.showMbtiles(
+                _mapController!,
                 mbtilesPath: await pathmbt(),
                 darkMode: switchDark(),
               );
@@ -128,17 +131,6 @@ class _MapScreenState extends State<MapScreen> {
             onMapCreated: (MapLibreMapController controller) async {
               _mapController = controller;
               _functions = MapStyles(_mapController);
-
-              final String path = await pathmbt();
-
-              if (path.isNotEmpty) {
-                await _functions!.showMbtiles(
-                  mbtilesPath: path,
-                  darkMode: false,
-                );
-              } else {
-                await _functions?.loadSatelliteBaseStyle();
-              }
 
               // ✅ CORRECTO para capas GeoJSON (addGeoJsonSource + addCircleLayer/etc.)
               // onCircleTapped SOLO funciona con addCircle() (anotaciones), NO con capas GeoJSON.
@@ -162,23 +154,19 @@ class _MapScreenState extends State<MapScreen> {
 
                   // Consultar propiedades del feature
                   _mapController
-                      ?.queryRenderedFeatures(
-                        point,
-                        [layerId],
-                        null,
-                      )
+                      ?.queryRenderedFeatures(point, [layerId], null)
                       .then((features) {
-                    if (features.isNotEmpty && mounted) {
-                      final props =
-                          features.first['properties']
-                              as Map<String, dynamic>?;
-                      setState(() {
-                        _tappedFeatureName =
-                            props?['nombre']?.toString() ?? id;
+                        if (features.isNotEmpty && mounted) {
+                          final props =
+                              features.first['properties']
+                                  as Map<String, dynamic>?;
+                          setState(() {
+                            _tappedFeatureName =
+                                props?['nombre']?.toString() ?? id;
+                          });
+                          log('📋 Properties: $props');
+                        }
                       });
-                      log('📋 Properties: $props');
-                    }
-                  });
                 }
               });
             },
@@ -186,19 +174,45 @@ class _MapScreenState extends State<MapScreen> {
               target: LatLng(0, 0),
               zoom: 1.0,
             ),
-            onStyleLoadedCallback: () {
+            onUserLocationUpdated: (location) {
+              log('User location updated => ${location.position}');
+            },
+            onCameraTrackingChanged: (mode) {
+              log('Camera tracking changed => $mode');
+            },
+            
+            onStyleLoadedCallback: () async {
+              if (!_isSettingStyle) {
+                _isSettingStyle = true;
+
+                final String path = await pathmbt();
+
+                if (path.isNotEmpty) {
+                  await _functions!.showMbtiles(
+                    _mapController!,
+                    mbtilesPath: path,
+                    darkMode: false,
+                  );
+                } else {
+                  await _functions?.loadSatelliteBaseStyle();
+                }
+              }
               final zoom = _mapController?.cameraPosition?.zoom ?? 1.0;
               debugPrint('INITIAL ZOOM => $zoom');
               if (mounted) setState(() => _currentZoom = zoom);
             },
-            onCameraMove: (CameraPosition position) {
-              debugPrint('ZOOM => ${position.zoom}');
+            onCameraMove: (CameraPosition position) async {
+              debugPrint('ZOOM change => ${position.zoom}');
               if (mounted) setState(() => _currentZoom = position.zoom);
+              // await _functions?.getBoundsVisibleRegion(_mapController!);
             },
             onCameraIdle: () {
               final zoom = _mapController?.cameraPosition?.zoom ?? _currentZoom;
               debugPrint('CAMERA IDLE $zoom');
               if (mounted) setState(() => _currentZoom = zoom);
+            },
+            onMapClick: (point, coordinates) {
+              _functions?.onChangeZoom(_mapController!);
             },
             myLocationEnabled: true,
             compassEnabled: true,
@@ -209,6 +223,7 @@ class _MapScreenState extends State<MapScreen> {
             tiltGesturesEnabled: true,
             doubleClickZoomEnabled: true,
             trackCameraPosition: true,
+            translucentTextureSurface: true,
           ),
           // Zoom level indicator overlay
           Positioned(
